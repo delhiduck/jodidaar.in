@@ -10,7 +10,9 @@ function renderHomeView() {
     banners += `<div class="alert-box alert-ok"><strong>Gatekeeper Queue:</strong> ${gk.total_pending} pending role request(s) await your approval. <button type="button" class="small-btn" style="margin-left:8px" onclick="navigatePortal('#gatekeeper')">Review (${gk.total_pending}) →</button></div>`;
   }
 
-  const rolesHtml = (st.assigned_roles || []).map(r => `
+  const rolesHtml = (st.assigned_roles || [])
+    .filter(r => r.role_slug !== 'provisional_member')
+    .map(r => `
     <article class="item-card">
       <div class="tag-row">
         <span class="pill">${esc(r.category)}</span>

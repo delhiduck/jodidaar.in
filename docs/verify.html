@@ -49,10 +49,23 @@
     </section>
   </main>
 
+  <div id="suggestion-widget" class="suggest-shell"></div>
+
   <footer class="site-footer">
     <div class="container former-name-footer"><strong>Former name:</strong> Bircom Search and Rescue Foundation</div>
     <div class="container footer-bottom"><p>© 2026 Jodidaar Youth Foundation. All rights reserved.</p><p>Connecting generations across India.</p></div>
   </footer>
+
+  <script src="feedback.js"></script>
+  <script>
+    (function () {
+      try {
+        if (!/(?:^|;\s*)jd_session=[a-f0-9]{64}/i.test(document.cookie)) return;
+        var nav = document.querySelector('.primary-nav .nav-contact');
+        if (nav) { nav.textContent = 'My Member Homepage →'; nav.href = 'portal.html'; }
+      } catch (e) {}
+    })();
+  </script>
 
   <script>
   (function () {

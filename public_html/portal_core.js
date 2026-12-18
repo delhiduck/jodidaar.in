@@ -118,6 +118,8 @@ function navigatePortal(route) {
     renderAccountingView();
   } else if (JD.currentRoute === '#internal') {
     renderInternalView();
+  } else if (JD.currentRoute === '#suggestions') {
+    renderSuggestionsView();
   } else {
     renderHomeView();
   }
@@ -128,19 +130,42 @@ async function refreshPortal(targetRoute) {
   if (!data.ok || !data.authenticated) {
     clearSessionToken();
     document.getElementById('portal-root').hidden = true;
-    document.getElementById('top-logout-btn').hidden = true;
     document.getElementById('auth-view').hidden = false;
+    document.getElementById('top-logout-btn').hidden = true;
+    const chipOff = document.getElementById('top-member-chip');
+    if (chipOff) { chipOff.hidden = true; chipOff.textContent = ''; }
     if (location.hash === '#register') switchAuthTab('register');
+    else switchAuthTab('signin');
     return;
   }
   JD.state = data;
   document.getElementById('auth-view').hidden = true;
   document.getElementById('portal-root').hidden = false;
   document.getElementById('top-logout-btn').hidden = false;
+  const chip = document.getElementById('top-member-chip');
+  if (chip) {
+    const nm = data.profile.full_name || data.user.email;
+    chip.textContent = 'Signed in: ' + nm;
+    chip.hidden = false;
+  }
   navigatePortal(targetRoute || JD.currentRoute || '#home');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Show / hide password toggle (works on both Sign In and Create Account)
+  document.querySelectorAll('.pw-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.getAttribute('data-pw-target'));
+      if (!target) return;
+      const showing = target.type === 'text';
+      target.type = showing ? 'password' : 'text';
+      btn.textContent = showing ? 'Show' : 'Hide';
+      btn.setAttribute('aria-pressed', String(!showing));
+      btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      target.focus();
+    });
+  });
+
   document.getElementById('tab-signin').addEventListener('click', () => switchAuthTab('signin'));
   document.getElementById('tab-register').addEventListener('click', () => switchAuthTab('register'));
 

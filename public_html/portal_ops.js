@@ -268,17 +268,81 @@ async function decideVoucher(vid, dec) {
 }
 
 async function renderInternalView() {
-  const root = document.getElementById('portal-content');
-  root.innerHTML = `<section class="panel-card"><p>Loading Internal Briefings…</p></section>`;
-  const d = await apiCall('internal_briefings');
-  if (!d.ok) { root.innerHTML = `<section class="panel-card"><div class="alert-box alert-error">${esc(d.message)}</div></section>`; return; }
+    const root = document.getElementById('portal-content');
+    root.innerHTML = `<section class="panel-card"><p>Loading Internal Briefings…</p></section>`;
+    const d = await apiCall('internal_briefings');
+    if (!d.ok) { root.innerHTML = `<section class="panel-card"><div class="alert-box alert-error">${esc(d.message)}</div></section>`; return; }
 
-  const items = (d.briefings || []).map(b => `
-    <article class="panel-card">
-      <span class="pill pill-warn">Internal Only · Confidential</span>
-      <h2 style="margin-top:10px">${esc(b.title)}</h2>
-      <p style="color:var(--muted)"><strong>${esc(b.summary)}</strong></p>
-      <div style="white-space:pre-wrap;line-height:1.7;border-top:1px solid var(--line);padding-top:14px">${esc(b.body_markdown)}</div>
-    </article>`).join('');
-  root.innerHTML = items || `<section class="panel-card"><p>No internal briefings found.</p></section>`;
+    const items = (d.briefings || []).map(b => `
+      <article class="panel-card">
+        <span class="pill pill-warn">Internal Only · Confidential</span>
+        <h2 style="margin-top:10px">${esc(b.title)}</h2>
+        <p style="color:var(--muted)"><strong>${esc(b.summary)}</strong></p>
+        <div style="white-space:pre-wrap;line-height:1.7;border-top:1px solid var(--line);padding-top:14px">${esc(b.body_markdown)}</div>
+      </article>`).join('');
+    root.innerHTML = items || `<section class="panel-card"><p>No internal briefings found.</p></section>`;
+}
+
+// renderSuggestionsView — review website improvement / include-exclude suggestions
+async function renderSuggestionsView() {
+  const root = document.getElementById('portal-content');
+  root.innerHTML = `<section class="panel-card"><p>Loading website suggestions…</p></section>`;
+  const d = await apiCall('list_suggestions', 'GET', null, 'status=all');
+  if (!d.ok) {
+    root.innerHTML = `<section class="panel-card"><div class="alert-box alert-error">${esc(d.message || 'Access denied.')}</div></section>`;
+    return;
+  }
+  const counts = {};
+  (d.counts || []).forEach(c => { counts[c.status] = c.count; });
+
+  const rows = (d.suggestions || []).length
+    ? d.suggestions.map(s => {
+        const isNew = s.status === 'new';
+        const opts = ['new', 'reviewed', 'planned', 'implemented', 'archived']
+          .map(v => `<option value="${v}" ${s.status === v ? 'selected' : ''}>${v}</option>`).join('');
+        return `
+          <article class="suggestion-item ${isNew ? 'is-new' : ''}">
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <div>
+                <span class="pill">${esc(s.suggestion_type)}</span>
+                <span class="pill ${isNew ? 'pill-warn' : 'pill-ok'}">${esc(s.status)}</span>
+              </div>
+              <small style="color:var(--muted)">${esc((s.created_at || '').slice(0, 16))}</small>
+            </div>
+            <div style="margin-top:8px;font-size:.84rem;color:var(--muted)">
+              Page: <strong>${esc(s.page_context)}</strong> · From: <strong>${esc(s.submitter)}</strong>
+            </div>
+            <p style="margin:10px 0;font-size:.94rem;white-space:pre-wrap">${esc(s.suggestion_text)}</p>
+            ${s.admin_note ? `<p style="margin:6px 0;font-size:.85rem;color:var(--muted)"><em>Admin note:</em> ${esc(s.admin_note)}</p>` : ''}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
+              <select id="sg-st-${esc(s.suggestion_id)}" style="padding:8px 10px;border:1px solid #d5c2da;border-radius:8px">${opts}</select>
+              <input id="sg-note-${esc(s.suggestion_id)}" placeholder="Optional internal note…" style="flex:1;min-width:180px;padding:8px 10px;border:1px solid #d5c2da;border-radius:8px">
+              <button type="button" class="small-btn" onclick="decideSuggestion('${esc(s.suggestion_id)}')">Save update</button>
+            </div>
+          </article>`;
+      }).join('')
+    : `<p style="color:var(--muted)">No suggestions have been submitted yet.</p>`;
+
+  root.innerHTML = `
+    <section class="panel-card">
+      <p class="section-kicker" style="margin-bottom:6px">Operations · Member &amp; Visitor Feedback</p>
+      <h2>Website Suggestions &amp; Function Requests</h2>
+      <p style="color:var(--muted);font-size:.9rem">Every suggestion submitted from any page of jodidaar.in appears here.
+        New: <strong>${counts.new || 0}</strong> · Reviewed: <strong>${counts.reviewed || 0}</strong> ·
+        Planned: <strong>${counts.planned || 0}</strong> · Implemented: <strong>${counts.implemented || 0}</strong> ·
+        Archived: <strong>${counts.archived || 0}</strong></p>
+      <div style="margin-top:14px">${rows}</div>
+    </section>`;
+}
+
+async function decideSuggestion(sid) {
+  const sel = document.getElementById('sg-st-' + sid);
+  const note = document.getElementById('sg-note-' + sid);
+  const res = await apiCall('decide_suggestion', 'POST', {
+    suggestion_id: sid,
+    status: sel ? sel.value : 'reviewed',
+    admin_note: note ? note.value.trim() : ''
+  });
+  alert(res.message || 'Updated.');
+  if (res.ok) await refreshPortal('#suggestions');
 }

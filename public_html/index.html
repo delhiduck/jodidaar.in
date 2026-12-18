@@ -15,6 +15,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portal.css">
   <script>
     (function () {
       try {
@@ -36,7 +37,7 @@
         <span class="brand-copy"><strong>Jodidaar</strong><span>Youth Foundation</span></span>
       </a>
       <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="#about">About</a><a href="#support">Our work</a><a href="#youth">Youth &amp; Roles</a><a href="#governance">Governance</a><a class="nav-contact" href="portal.html">Sign In / Join</a>
+        <a href="#about">About</a><a href="#support">Our work</a><a href="#youth">Youth &amp; Roles</a><a href="#governance">Governance</a><a class="nav-contact" id="nav-auth-link" href="portal.html">Sign In / Join</a>
       </nav>
     </div>
   </header>
@@ -50,7 +51,7 @@
           <p class="hero-detail">Through practical help, companionship and mentorship, young volunteers can make a meaningful difference—while learning from the experience of older generations.</p>
           <div class="button-group">
             <a class="button button-gold" href="portal.html#register">Join &amp; Volunteer for a Role <span aria-hidden="true">→</span></a>
-            <a class="button button-outline" href="portal.html">Member Sign In</a>
+            <a class="button button-outline" id="hero-auth-btn" href="portal.html">Member Sign In</a>
           </div>
         </div>
         <aside class="hero-card" aria-label="Our vision">
@@ -208,6 +209,8 @@
       </div>
     </section>
   </main>
+  <div id="suggestion-widget" class="suggest-shell"></div>
+
   <footer class="site-footer">
     <div class="container footer-top">
       <a class="brand footer-brand" href="#top" aria-label="Back to top">
@@ -220,6 +223,19 @@
     <div class="container former-name-footer"><strong>Former name:</strong> Bircom Search and Rescue Foundation</div>
     <div class="container footer-bottom"><p>© 2026 Jodidaar Youth Foundation. All rights reserved.</p><p>Connecting generations across India.</p></div>
   </footer>
+  <script src="feedback.js"></script>
+  <script>
+    // Signed-in members never see a Sign In prompt in the header or hero
+    (function () {
+      try {
+        if (!/(?:^|;\s*)jd_session=[a-f0-9]{64}/i.test(document.cookie)) return;
+        var nav = document.getElementById('nav-auth-link');
+        if (nav) { nav.textContent = 'My Member Homepage →'; nav.href = 'portal.html'; }
+        var hero = document.getElementById('hero-auth-btn');
+        if (hero) { hero.textContent = 'Go to My Member Homepage →'; }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
 

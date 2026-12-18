@@ -20,6 +20,7 @@
       </a>
       <nav class="primary-nav" aria-label="Portal top navigation">
         <a href="index.html?public=1">Public Home</a>
+        <span id="top-member-chip" class="member-chip-top" hidden></span>
         <button type="button" id="top-logout-btn" class="nav-contact" style="cursor:pointer;background:transparent;font:inherit" hidden>Sign Out</button>
       </nav>
     </div>
@@ -47,7 +48,10 @@
         </div>
         <div class="field-group">
           <label for="si-password">Password</label>
-          <input id="si-password" type="password" required autocomplete="current-password" placeholder="Your password">
+          <span class="pw-wrap">
+            <input id="si-password" type="password" required autocomplete="current-password" placeholder="Your password">
+            <button type="button" class="pw-toggle" data-pw-target="si-password" aria-pressed="false" aria-label="Show password">Show</button>
+          </span>
         </div>
         <label class="check-row">
           <input id="si-remember" type="checkbox" checked>
@@ -74,7 +78,10 @@
         </div>
         <div class="field-group">
           <label for="rg-password">Create Password (min. 8 characters)</label>
-          <input id="rg-password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+          <span class="pw-wrap">
+            <input id="rg-password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+            <button type="button" class="pw-toggle" data-pw-target="rg-password" aria-pressed="false" aria-label="Show password">Show</button>
+          </span>
         </div>
         <button type="submit" id="rg-btn" class="button button-gold full-btn">Register &amp; Send Verification Email →</button>
       </form>
@@ -93,11 +100,14 @@
     <main id="portal-content" class="portal-main" aria-live="polite"></main>
   </div>
 
+  <div id="suggestion-widget" class="suggest-shell"></div>
+
   <footer class="site-footer">
     <div class="container former-name-footer"><strong>Former name:</strong> Bircom Search and Rescue Foundation</div>
     <div class="container footer-bottom"><p>© 2026 Jodidaar Youth Foundation · CIN U88900UP2025NPL229680 · Section 8 Licence 171791</p><p>Connecting generations across India.</p></div>
   </footer>
 
+  <script src="feedback.js"></script>
   <script src="portal_core.js"></script>
   <script src="portal_views.js"></script>
   <script src="portal_ops.js"></script>

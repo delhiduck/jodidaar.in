@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a148c">
+  <title>Member Portal | Jodidaar Youth Foundation</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal-body">
+  <a class="skip-link" href="#portal-root">Skip to portal content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html?public=1" aria-label="View public landing page">
+        <img class="brand-logo" src="assets/jodidaar-mark.webp" alt="" width="512" height="438">
+        <span class="brand-copy"><strong>Jodidaar</strong><span>Youth Foundation</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Portal top navigation">
+        <a href="index.html?public=1">Public Home</a>
+        <button type="button" id="top-logout-btn" class="nav-contact" style="cursor:pointer;background:transparent;font:inherit" hidden>Sign Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- AUTH VIEW (Sign In / Join) -->
+  <main id="auth-view" class="auth-shell" hidden>
+    <section class="auth-card" aria-label="Sign in or create member account">
+      <p class="section-kicker" style="margin-bottom:6px">Jodidaar Member Access</p>
+      <h1 class="portal-h1">Generations, together.</h1>
+      <p style="color:var(--muted);font-size:.93rem;margin-bottom:10px">Sign in to your Member Homepage, or create an account to volunteer for roles across our community programmes.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tab-signin" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <div id="auth-alert" class="alert-box" hidden></div>
+
+      <!-- Sign In Form -->
+      <form id="signin-form" class="jd-form">
+        <div class="field-group">
+          <label for="si-email">Email Address</label>
+          <input id="si-email" type="email" required autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="field-group">
+          <label for="si-password">Password</label>
+          <input id="si-password" type="password" required autocomplete="current-password" placeholder="Your password">
+        </div>
+        <label class="check-row">
+          <input id="si-remember" type="checkbox" checked>
+          <span>Keep me signed in on this device (saves secure 30-day cookie)</span>
+        </label>
+        <button type="submit" id="si-btn" class="button button-gold full-btn">Sign In to My Homepage →</button>
+        <button type="button" id="resend-link-btn" class="small-btn secondary" hidden>Resend verification email</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="jd-form" hidden>
+        <div class="field-group">
+          <label for="rg-name">Full Name</label>
+          <input id="rg-name" type="text" required autocomplete="name" placeholder="Your full name">
+        </div>
+        <div class="field-group">
+          <label for="rg-email">Email Address</label>
+          <input id="rg-email" type="email" required autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="field-group">
+          <label for="rg-phone">Mobile / Phone Number</label>
+          <input id="rg-phone" type="tel" required autocomplete="tel" placeholder="+91 98XXXXXXXX">
+          <small class="field-hint">We will send a verification link from <strong>alerts.hub@yahoo.com</strong> listing this phone number so you can confirm it is accurate. (SMS OTP verification will be added later.)</small>
+        </div>
+        <div class="field-group">
+          <label for="rg-password">Create Password (min. 8 characters)</label>
+          <input id="rg-password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+        </div>
+        <button type="submit" id="rg-btn" class="button button-gold full-btn">Register &amp; Send Verification Email →</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- LOGGED-IN PORTAL VIEW -->
+  <div id="portal-root" class="portal-wrap" hidden>
+    <aside class="portal-sidebar" aria-label="Role-based member menu">
+      <div class="user-chip">
+        <strong id="sb-name">Member</strong>
+        <span id="sb-email"></span>
+      </div>
+      <div id="sb-menus"></div>
+    </aside>
+    <main id="portal-content" class="portal-main" aria-live="polite"></main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container former-name-footer"><strong>Former name:</strong> Bircom Search and Rescue Foundation</div>
+    <div class="container footer-bottom"><p>© 2026 Jodidaar Youth Foundation · CIN U88900UP2025NPL229680 · Section 8 Licence 171791</p><p>Connecting generations across India.</p></div>
+  </footer>
+
+  <script src="portal_core.js"></script>
+  <script src="portal_views.js"></script>
+  <script src="portal_ops.js"></script>
+</body>
+</html>

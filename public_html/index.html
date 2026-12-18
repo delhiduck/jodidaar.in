@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#4a148c">
-  <meta name="description" content="Jodidaar Youth Foundation is a Section 8 non-profit connecting young people with senior citizens to build supportive intergenerational communities across Noida.">
+  <meta name="description" content="Jodidaar Youth Foundation is a Section 8 non-profit connecting young people with senior citizens across India to build supportive intergenerational communities.">
   <meta property="og:title" content="Jodidaar Youth Foundation | Generations, together">
-  <meta property="og:description" content="Connecting young people with senior citizens through practical support, companionship and mentorship, with the Jodidaar App as the community's digital platform.">
+  <meta property="og:description" content="Connecting young people with senior citizens across India through practical support, companionship and mentorship, with the Jodidaar platform uniting every generation.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jodidaar.in/">
   <meta property="og:image" content="https://jodidaar.in/assets/jodidaar-logo.webp">
@@ -15,6 +15,17 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        if (q.get('public') === '1') return;
+        if (/(?:^|;\s*)jd_session=[a-f0-9]{64}/i.test(document.cookie)) {
+          window.location.replace('portal.html');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -25,7 +36,7 @@
         <span class="brand-copy"><strong>Jodidaar</strong><span>Youth Foundation</span></span>
       </a>
       <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="#about">About</a><a href="#support">Our work</a><a href="#youth">Youth</a><a href="#launch">Launch</a><a class="nav-contact" href="#get-involved">Get involved</a>
+        <a href="#about">About</a><a href="#support">Our work</a><a href="#youth">Youth &amp; Roles</a><a href="#governance">Governance</a><a class="nav-contact" href="portal.html">Sign In / Join</a>
       </nav>
     </div>
   </header>
@@ -33,25 +44,25 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Preparing to launch in Noida</p>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>All-India Intergenerational Community Initiative</p>
           <h1 id="hero-title">Generations,<br><em>together.</em></h1>
-          <p class="hero-lede">Jodidaar Youth Foundation connects young people with senior citizens to build caring, confident and connected communities.</p>
+          <p class="hero-lede">Jodidaar Youth Foundation connects young people with senior citizens across India to build caring, confident and connected communities.</p>
           <p class="hero-detail">Through practical help, companionship and mentorship, young volunteers can make a meaningful difference—while learning from the experience of older generations.</p>
           <div class="button-group">
-            <a class="button button-gold" href="#get-involved">Find your place at Jodidaar <span aria-hidden="true">→</span></a>
-            <a class="button button-outline" href="#about">Discover our mission</a>
+            <a class="button button-gold" href="portal.html#register">Join &amp; Volunteer for a Role <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="portal.html">Member Sign In</a>
           </div>
         </div>
         <aside class="hero-card" aria-label="Our vision">
-          <div class="hero-logo-wrap"><img src="assets/jodidaar-logo.webp" alt="Jodidaar — a heart held within a flame" width="512" height="512"></div>
+          <div class="hero-logo-wrap"><img src="assets/jodidaar-logo.webp" alt="Jodidaar logo — a heart held within a flame" width="512" height="512"></div>
           <blockquote>“A bond that brings purpose to one generation and possibility to another.”</blockquote>
           <div class="hero-card-footer"><span>Young people</span><span class="connection-line" aria-hidden="true"></span><span>Senior citizens</span></div>
         </aside>
       </div>
       <div class="container trust-strip" aria-label="Foundation at a glance">
         <div><strong>Section 8</strong><span>Registered non-profit</span></div>
-        <div><strong>1 December 2026</strong><span>Foundation operationalised</span></div>
-        <div><strong>Sectors 14–37</strong><span>Initial Noida coverage</span></div>
+        <div><strong>All India</strong><span>Neighbourhood-first model</span></div>
+        <div><strong>Two-Way Bond</strong><span>Service &amp; mentorship</span></div>
         <div><strong>12A &amp; 80G</strong><span>Registrations in place</span></div>
       </div>
     </section>
@@ -60,8 +71,8 @@
         <div>
           <p class="section-kicker">Why Jodidaar</p>
           <h2 id="about-title">Two generations.<br>One shared journey.</h2>
-          <p class="section-intro">Across Noida’s older residential sectors, many senior citizens live independently while their families are elsewhere. At the same time, young people nearby are looking for purpose, mentorship and meaningful community connection.</p>
-          <p>Jodidaar brings these generations together. Our neighbourhood network will support seniors in everyday life and give young people structured opportunities to serve, grow and lead.</p>
+          <p class="section-intro">Across India’s urban and semi-urban residential neighbourhoods—in communities such as Noida and similar cities nationwide—many senior citizens live independently while their families work or study elsewhere. Nearby, students and young professionals are looking for purpose, mentorship and real community connection.</p>
+          <p>Jodidaar brings these generations together. Our neighbourhood network is designed to support seniors in everyday life and give young people structured roles to serve, grow and lead.</p>
         </div>
         <div class="benefit-grid">
           <article class="benefit-card"><span class="card-number">For seniors</span><h3>Support that feels personal</h3><p>Practical assistance, regular companionship and a familiar local connection—especially for veterans and retired public servants.</p></article>
@@ -80,7 +91,7 @@
           <div class="legacy-next">
             <h4>Why our focus has evolved</h4>
             <p>The Bircom work is now stable and well established, with responsibility for the local work in the hands of local associates. We continue to make technical support available to those locally stationed.</p>
-            <p>With that work in capable local hands, Jodidaar Youth Foundation is focusing on its next chapter: intergenerational community support in Noida, carried forward with the same practical, community-led approach.</p>
+            <p>With that work in capable local hands, Jodidaar Youth Foundation is focusing on its next chapter: building intergenerational community support across India with the same practical, community-led approach.</p>
           </div>
         </div>
         <a class="text-link legacy-link" href="https://bircom.in/#stories" target="_blank" rel="noopener noreferrer" aria-label="Explore our earlier work in Bircom Stories (opens in a new tab)">Explore our earlier work in Bircom Stories <span aria-hidden="true">↗</span></a>
@@ -139,67 +150,59 @@
         </ol>
       </div>
     </section>
-    <section class="section launch-section" id="launch" aria-labelledby="launch-title">
-      <div class="container">
-        <div class="launch-heading">
-          <div><p class="section-kicker light">Our launch readiness</p><h2 id="launch-title">A careful beginning.<br>A foundation built to last.</h2></div>
-          <p>We are preparing deliberately for the next stage: establishing a workable base, completing the remaining requirements and using our early resources responsibly.</p>
-        </div>
-        <div class="launch-grid">
-          <article class="launch-card"><span class="launch-number">01</span><h3>A Noida base by mid-January 2027</h3><p>We are working toward securing a suitable office in Noida by mid-January 2027 so that physical operations can commence. We do not yet have a suitable office from which to launch.</p></article>
-          <article class="launch-card"><span class="launch-number">02</span><h3>Most launch requirements complete</h3><p>Most of the permissions and requirements needed to launch are already in place. The few remaining items are being addressed before operations begin.</p></article>
-          <article class="launch-card"><span class="launch-number">03</span><h3>Backed by our initiators</h3><p>The Foundation’s initiators have provided its initial funds and intend to contribute further toward office and establishment costs as we prepare for operations.</p></article>
-          <article class="launch-card"><span class="launch-number">04</span><h3>Responsible with limited resources</h3><p>As a new non-profit, we will begin modestly: prioritise essentials, make careful use of limited resources and grow our activities in sustainable phases.</p></article>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="noida" aria-labelledby="noida-title">
+    <section class="section" id="communities" aria-labelledby="communities-title">
       <div class="container noida-grid">
         <div>
-          <p class="section-kicker">Rooted in the neighbourhood</p><h2 id="noida-title">Beginning in Noida.<br>Growing community by community.</h2>
-          <p class="section-intro">Our initial rollout will focus on Noida Sectors 14–37, including Arun Vihar and Jalvayu Vihar, where strong neighbourhood networks can bring generations closer.</p>
-          <p>By working with residents, RWAs, local institutions and youth, we aim to develop a thoughtful model that can be replicated in other communities over time.</p>
-          <a class="text-link" href="#get-involved">Connect your community <span aria-hidden="true">→</span></a>
+          <p class="section-kicker">Rooted in neighbourhoods across India</p><h2 id="communities-title">Built for communities<br>across India.</h2>
+          <p class="section-intro">From established residential neighbourhoods such as Noida to urban communities across India where retired Armed Forces officers, Civil Services veterans and independent elders live alongside vibrant student and young-professional populations, Jodidaar is designed to grow chapter by chapter.</p>
+          <p>By partnering with residents, Resident Welfare Associations (RWAs), colleges and neighbourhood institutions, local chapters tailor companionship, mentorship, meetings and community programmes to real neighbourhood trust.</p>
+          <a class="text-link" href="portal.html#register">Register &amp; volunteer in your community <span aria-hidden="true">→</span></a>
         </div>
         <div class="noida-card">
-          <span class="noida-label">Initial service area</span><strong>14<span>—</span>37</strong><span class="noida-caption">Noida sectors</span><hr>
-          <ul><li>Arun Vihar</li><li>Jalvayu Vihar</li><li>Resident Welfare Associations</li><li>Neighbourhood institutions</li></ul>
-          <p>Phased rollout · Local coordination · Shared learning</p>
+          <span class="noida-label">All-India Chapter Model</span><strong>India</strong><span class="noida-caption">Representative residential neighbourhoods</span><hr>
+          <ul><li>Senior &amp; veteran circles</li><li>Youth &amp; student cohorts</li><li>Resident Welfare Associations</li><li>1-to-1 &amp; group mentorship</li></ul>
+          <p>Role-based teams · Verified gatekeepers · Shared digital platform</p>
         </div>
       </div>
     </section>
     <section class="section section-tint" id="get-involved" aria-labelledby="involved-title">
       <div class="container">
         <div class="section-heading centered-heading">
-          <p class="section-kicker">There is a place for you</p><h2 id="involved-title">Let’s build this<br>community together.</h2>
-          <p class="section-intro">Whether you have time, experience, local relationships or a shared belief in our mission, we would be glad to hear from you.</p>
+          <p class="section-kicker">Become part of Jodidaar</p><h2 id="involved-title">Sign in, choose your roles,<br>and build together.</h2>
+          <p class="section-intro">One member can contribute across multiple roles—from youth volunteering, senior mentorship and digital coaching to setting up 1-to-1 or group meetings, accounting and chapter coordination.</p>
         </div>
         <div class="involvement-grid">
-          <article><h3>Young people</h3><p>Begin as a volunteer, develop as an associate or take on community leadership.</p></article>
-          <article><h3>Community connectors</h3><p>Contribute as a sector coordinator, senior mentor or RWA liaison.</p></article>
-          <article><h3>Technology volunteers</h3><p>Support app development, digital operations and responsible community systems.</p></article>
-          <article><h3>Institutions &amp; partners</h3><p>Explore educational, CSR, community and funding partnerships with the Foundation.</p></article>
+          <article><h3>Pathway &amp; Mentorship</h3><p>Join according to your age and experience—Youth Volunteer, Associate, Community Leader, Senior Member or Senior Mentor.</p></article>
+          <article><h3>Meetings &amp; Events</h3><p>Coordinate 1-to-1 introductions, host group circles (Zoom, App or physical venue), or serve as a Meeting Gatekeeper.</p></article>
+          <article><h3>Accounting &amp; Governance</h3><p>Volunteer in financial stewardship, voucher preparation, payment authorization, or compliance.</p></article>
+          <article><h3>Technology &amp; Outreach</h3><p>Contribute to platform engineering, oral-history archiving, digital literacy coaching, or RWA partnerships.</p></article>
         </div>
         <div class="participation-note">
-          <div class="participation-icon" aria-hidden="true">→</div>
-          <div><h3>Participation registration is coming</h3><p>When we are ready, a dedicated webpage will be available on this site for everyone who wishes to participate. You will be able to register your interest there, and our team will interact with you soon thereafter.</p></div>
+          <div class="participation-icon" aria-hidden="true">✓</div>
+          <div>
+            <h3>Member registration &amp; role volunteering is open</h3>
+            <p>Register with your email and phone number, confirm via the verification link we send you, complete your profile, and volunteer for any role(s) you wish to play. Each role’s Gatekeeper reviews and approves requests inside the portal.</p>
+            <div class="button-group" style="margin-top:16px">
+              <a class="button button-gold" href="portal.html#register">Create Member Account →</a>
+              <a class="button" style="border-color:#4a148c;color:#4a148c;background:#fff" href="portal.html">Sign In to Member Portal</a>
+            </div>
+          </div>
         </div>
         <div class="contact-card">
-          <div><span class="contact-label">Participation &amp; partnerships</span><h3>Connect with the Foundation.</h3><p>For volunteering and partnerships, email Jodidaar Youth Foundation. We are establishing our Noida office and staff team to handle participation and partnership matters as operations commence.</p></div>
+          <div><span class="contact-label">Participation &amp; partnerships</span><h3>Connect with the Foundation.</h3><p>For institutional partnerships and volunteering enquiries, write to Jodidaar Youth Foundation.</p></div>
           <a class="button button-gold" href="mailto:chief@jodidaar.in?subject=I%20would%20like%20to%20connect%20with%20Jodidaar">chief@jodidaar.in <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
     <section class="section governance" id="governance" aria-labelledby="governance-title">
       <div class="container governance-grid">
-        <div><p class="section-kicker">Governance &amp; transparency</p><h2 id="governance-title">A registered foundation.<br>A responsible mission.</h2><p>Jodidaar Youth Foundation is a Section 8 non-profit company. Our statutory details are provided here for clarity and public confidence.</p></div>
+        <div><p class="section-kicker">Governance &amp; transparency</p><h2 id="governance-title">A registered foundation.<br>A responsible mission.</h2><p>Jodidaar Youth Foundation is a Section 8 non-profit company registered in India. Our statutory details are provided here for clarity and public confidence.</p></div>
         <dl class="credentials">
           <div><dt>Legal identity</dt><dd>Jodidaar Youth Foundation</dd></div>
           <div><dt>Former name</dt><dd>Bircom Search and Rescue Foundation</dd></div>
           <div><dt>Corporate Identity Number</dt><dd>U88900UP2025NPL229680</dd></div>
           <div><dt>Section 8 Licence</dt><dd>171791</dd></div>
           <div><dt>Tax registrations</dt><dd>12A &amp; 80G registered</dd></div>
-          <div><dt>Operationalised</dt><dd>1 December 2026</dd></div>
           <div><dt>Contact</dt><dd><a href="mailto:chief@jodidaar.in">chief@jodidaar.in</a></dd></div>
         </dl>
       </div>
@@ -212,10 +215,10 @@
         <span class="brand-copy"><strong>Jodidaar</strong><span>Youth Foundation</span></span>
       </a>
       <p>Connecting generations.<br>Strengthening communities.</p>
-      <nav aria-label="Footer navigation"><a href="#about">About</a><a href="#support">Our work</a><a href="#launch">Launch update</a><a href="#get-involved">Get involved</a></nav>
+      <nav aria-label="Footer navigation"><a href="#about">About</a><a href="#support">Our work</a><a href="#youth">Youth &amp; Roles</a><a href="portal.html">Sign In / Join</a></nav>
     </div>
     <div class="container former-name-footer"><strong>Former name:</strong> Bircom Search and Rescue Foundation</div>
-    <div class="container footer-bottom"><p>© 2026 Jodidaar Youth Foundation. All rights reserved.</p><p>Preparing for a phased launch in Noida.</p></div>
+    <div class="container footer-bottom"><p>© 2026 Jodidaar Youth Foundation. All rights reserved.</p><p>Connecting generations across India.</p></div>
   </footer>
 </body>
 </html>

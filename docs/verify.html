@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a148c">
+  <title>Confirm Email &amp; Phone | Jodidaar Youth Foundation</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html?public=1">
+        <img class="brand-logo" src="assets/jodidaar-mark.webp" alt="" width="512" height="438">
+        <span class="brand-copy"><strong>Jodidaar</strong><span>Youth Foundation</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Verification navigation">
+        <a href="index.html?public=1">Public Home</a>
+        <a class="nav-contact" href="portal.html">Sign In</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-card" aria-labelledby="verify-heading">
+      <p class="section-kicker">Account Verification</p>
+      <h1 id="verify-heading" class="portal-h1">Confirm email &amp; phone number</h1>
+      <div id="verify-status" class="alert-box">Checking your verification link…</div>
+
+      <form id="verify-form" class="jd-form" hidden>
+        <div class="info-pill-box">
+          <div><strong>Member:</strong> <span id="v-name"></span></div>
+          <div><strong>Email:</strong> <span id="v-email"></span></div>
+        </div>
+        <div class="field-group">
+          <label for="v-phone">Confirm or correct your phone number</label>
+          <input id="v-phone" name="phone" type="tel" required autocomplete="tel">
+          <small class="field-hint">Confirming verifies both this email address and that the phone number listed above is yours. (SMS OTP verification will also be introduced later.)</small>
+        </div>
+        <button type="submit" id="verify-btn" class="button button-gold full-btn">Confirm Email &amp; Phone Number →</button>
+      </form>
+
+      <div id="verify-actions" hidden style="margin-top:20px">
+        <a class="button button-gold full-btn" href="portal.html">Go to Member Portal →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container former-name-footer"><strong>Former name:</strong> Bircom Search and Rescue Foundation</div>
+    <div class="container footer-bottom"><p>© 2026 Jodidaar Youth Foundation. All rights reserved.</p><p>Connecting generations across India.</p></div>
+  </footer>
+
+  <script>
+  (function () {
+    const API = 'https://api01.gogie.com/api.php';
+    const token = (new URLSearchParams(location.search).get('token') || '').trim();
+    const box = document.getElementById('verify-status');
+    const form = document.getElementById('verify-form');
+    const act = document.getElementById('verify-actions');
+
+    function saveCookie(tok) {
+      const sec = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = 'jd_session=' + encodeURIComponent(tok) + '; Path=/; Max-Age=' + (30 * 86400) + '; SameSite=Lax' + sec;
+    }
+
+    if (!token) {
+      box.className = 'alert-box alert-error';
+      box.textContent = 'Missing verification token. Please open the link sent from alerts.hub@yahoo.com.';
+      return;
+    }
+
+    fetch(API + '?action=verify_inspect&token=' + encodeURIComponent(token), { credentials: 'include' })
+      .then(r => r.json())
+      .then(d => {
+        if (!d.ok) {
+          box.className = 'alert-box alert-error';
+          box.textContent = d.message || 'Invalid or expired link.';
+          act.hidden = false;
+          return;
+        }
+        document.getElementById('v-name').textContent = d.full_name || '';
+        document.getElementById('v-email').textContent = d.email || '';
+        document.getElementById('v-phone').value = d.phone || '';
+        box.className = 'alert-box alert-info';
+        box.textContent = d.already_verified
+          ? 'Already verified! Click below to enter your Member Homepage.'
+          : 'Please check that your phone number below is accurate and click Confirm.';
+        form.hidden = false;
+      })
+      .catch(() => {
+        box.className = 'alert-box alert-error';
+        box.textContent = 'Unable to reach verification service. Please retry.';
+      });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('verify-btn');
+      btn.disabled = true; btn.textContent = 'Confirming…';
+      fetch(API + '?action=verify_confirm', {
+        method: 'POST', credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: token, phone: document.getElementById('v-phone').value.trim() })
+      })
+        .then(r => r.json())
+        .then(res => {
+          if (!res.ok) {
+            box.className = 'alert-box alert-error';
+            box.textContent = res.message || 'Verification failed.';
+            btn.disabled = false; btn.textContent = 'Confirm Email & Phone Number →';
+            return;
+          }
+          if (res.session_token) saveCookie(res.session_token);
+          box.className = 'alert-box alert-ok';
+          box.textContent = res.message || 'Verified! Redirecting…';
+          form.hidden = true;
+          setTimeout(() => { location.href = 'portal.html'; }, 800);
+        })
+        .catch(() => {
+          box.className = 'alert-box alert-error';
+          box.textContent = 'Connection error. Please try again.';
+          btn.disabled = false; btn.textContent = 'Confirm Email & Phone Number →';
+        });
+    });
+  })();
+  </script>
+</body>
+</html>

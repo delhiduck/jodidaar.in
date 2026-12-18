@@ -120,6 +120,8 @@ function navigatePortal(route) {
     renderInternalView();
   } else if (JD.currentRoute === '#suggestions') {
     renderSuggestionsView();
+  } else if (JD.currentRoute === '#donations') {
+    renderDonationsView();
   } else {
     renderHomeView();
   }
